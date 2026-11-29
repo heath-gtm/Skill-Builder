@@ -24,7 +24,7 @@ Before shipping, run the mirror test: search the variant for the posting's disti
 ## Locked content rules (these override anything in the source material)
 
 - **Mixmax revenue does not publish, in any form.** It is not a growth story: roughly $10M on arrival, down to nearly $8M, back to roughly $10M. Never write a Mixmax revenue figure, range, band, multiple, or the words grew or growth about Mixmax revenue. What publishes is the swing and the efficiency: inherited a go-to-market at about -$1M in net ARR a year, took the new-business unit to net positive on 60% less spend and about 80% fewer selling heads.
-- **The Mixmax frame is two jobs at once:** built an enterprise motion from zero WHILE making the existing commercial engine profitable, with one 15-person team covering inbound, outbound and product-led.
+- **The Mixmax frame is two jobs at once:** made the existing enterprise motion repeatable and scalable WHILE making the existing commercial engine profitable, with one 15-person team covering inbound, outbound and product-led.
 - **Cycle times are per channel.** Inbound 29 days, product-led 45, outbound 67 down from about 140. The 140-to-67 figure is OUTBOUND only and must never be published as the blended cycle.
 - **Never write Heath as a solo builder.** He prototypes hands-on, then builds with Product, the data team and RevOps, and tunes with the reps who run on it. "I built it myself" is true only at Partake, where he co-founded with a CTO.
 - **Motion mix beats the deal-size multiple.** Airwallex and Mixmax were product-led companies, so blended deal sizes were low by design. Do not publish or chase absolute ACV for either. The claim is that he builds a strategic enterprise layer on top of a product-led base, which he has now done twice.
