@@ -680,6 +680,15 @@
       ],
       "job": "Reprice and repackage to de-risk revenue and capture the value you create."
     },
+    "buyer-hub": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "manager"
+      ],
+      "job": "Build one page your champion can forward: why they're buying in their words, who's involved, the plan, the proof, the price.",
+      "format": "guide"
+    },
     "qbr-builder": {
       "section": "keep",
       "seats": [
@@ -853,6 +862,15 @@
       ],
       "job": "Turn a workflow that lives in your head into a runbook anyone can execute."
     },
+    "run-the-one-on-one": {
+      "section": "team",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Run a 1:1 that covers the same ground every week: the number, the lever, three deals, one commitment.",
+      "format": "guide"
+    },
     "forecast-call-prep": {
       "section": "run",
       "seats": [
@@ -1003,6 +1021,24 @@
         "revops"
       ],
       "job": "Hand a redesigned GTM workflow to a named owner with the four threads that keep it running: context, tooling, ownership, and rhythm."
+    },
+    "test-the-decision": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "cro",
+        "investor"
+      ],
+      "job": "Test a big go-to-market call before it's announced: the numbers it rests on, how it fails, and the tripwire.",
+      "format": "guide"
+    },
+    "portfolio-gtm-review": {
+      "section": "run",
+      "seats": [
+        "investor"
+      ],
+      "job": "Read every portfolio company's go-to-market against your own bar, and know which CEO to call first and what to ask.",
+      "format": "guide"
     },
     "prompt-architect": {
       "section": "bench",
@@ -1237,7 +1273,9 @@
         "board-update",
         "funnel-metrics",
         "data-hygiene-audit",
-        "tech-stack-audit"
+        "tech-stack-audit",
+        "test-the-decision",
+        "portfolio-gtm-review"
       ],
       "visibility": "public",
       "status": "draft",
