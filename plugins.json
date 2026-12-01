@@ -85,7 +85,8 @@
         "marketing"
       ],
       "job": "Count your market from the ground up: accounts that fit, times what each one is worth.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "gtm-planning": {
       "section": "plan",
@@ -96,7 +97,8 @@
         "investor"
       ],
       "job": "Build next year's revenue model bottom up: what you keep, what you grow, what you have to win new.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "capacity-model": {
       "section": "plan",
@@ -106,7 +108,8 @@
         "ceo"
       ],
       "job": "Find out whether the team you have, at the ramp you get, can carry the number.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "comp-quota-plan": {
       "section": "plan",
@@ -115,7 +118,8 @@
         "revops"
       ],
       "job": "Set quota and pay so the plan adds up for the company and is fair to the rep.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "territory-design": {
       "section": "plan",
@@ -125,7 +129,8 @@
         "manager"
       ],
       "job": "Split the accounts so every rep has a fair shot at the same number.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "forecasting-model": {
       "section": "plan",
@@ -135,7 +140,8 @@
         "ceo"
       ],
       "job": "Build a forecast on your own win rates and history that you can defend line by line.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "quota-to-action": {
       "section": "plan",
