@@ -687,7 +687,8 @@
         "manager"
       ],
       "job": "Build one page your champion can forward: why they're buying in their words, who's involved, the plan, the proof, the price.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "qbr-builder": {
       "section": "keep",
@@ -869,7 +870,8 @@
         "cro"
       ],
       "job": "Run a 1:1 that covers the same ground every week: the number, the lever, three deals, one commitment.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "forecast-call-prep": {
       "section": "run",
@@ -1030,7 +1032,8 @@
         "investor"
       ],
       "job": "Test a big go-to-market call before it's announced: the numbers it rests on, how it fails, and the tripwire.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "portfolio-gtm-review": {
       "section": "run",
@@ -1038,7 +1041,8 @@
         "investor"
       ],
       "job": "Read every portfolio company's go-to-market against your own bar, and know which CEO to call first and what to ask.",
-      "format": "guide"
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
     },
     "prompt-architect": {
       "section": "bench",
