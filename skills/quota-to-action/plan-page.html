@@ -1,0 +1,348 @@
+<title>Quota to Action Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: controls column (the rep's numbers) beside a results column that recalculates live; stacks on phones. */
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --ink:#1b1d1a; --muted:#5d625a; --line:#dcdfd6;
+  --accent:#2f6b4f; --accent-soft:#e3efe7; --warn:#8a5a12; --warn-soft:#f7ecd9; --bad:#9b2c2c; --bad-soft:#f8e3e1; --code-bg:#f0f1ec;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141613; --surface:#1c1f1b; --ink:#e9ebe5; --muted:#a2a89d; --line:#30352e;
+  --accent:#7cc39c; --accent-soft:#1f3328; --warn:#e5b567; --warn-soft:#33291a; --bad:#f08f86; --bad-soft:#3a1f1d; --code-bg:#20241f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --ink:#e9ebe5; --muted:#a2a89d; --line:#30352e;
+  --accent:#7cc39c; --accent-soft:#1f3328; --warn:#e5b567; --warn-soft:#33291a; --bad:#f08f86; --bad-soft:#3a1f1d; --code-bg:#20241f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,4.5vw,36px);letter-spacing:-.02em}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.controls{position:sticky;top:max(12px,env(safe-area-inset-top,0px))}
+@media (max-width:860px){.controls{position:static}}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+legend{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:14px}
+.ctl output{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.ctl output.changed{color:var(--accent);font-weight:600}
+.ctl input[type=range]{grid-column:1 / -1;width:100%;accent-color:var(--accent)}
+.ctl .base{grid-column:1 / -1;font:12px var(--f-mono);color:var(--muted)}
+button{font:500 14px var(--f-body);padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.results{display:flex;flex-direction:column;gap:18px;min-width:0}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat .k{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font:700 22px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.land{border-color:var(--accent)}
+.headline{display:flex;flex-wrap:wrap;gap:16px}
+.headline div{display:flex;flex-direction:column}
+.headline strong{font:700 34px/1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
+.headline span{font-size:12px;color:var(--muted)}
+.delta{font:500 12px var(--f-mono)}
+.pill{display:inline-block;font:500 12px var(--f-mono);padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n,th.n{text-align:right}
+.ladder{display:flex;flex-direction:column-reverse;max-width:520px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.rung .op{grid-column:1 / -1;font:12px var(--f-mono);color:var(--muted)}
+.rung .num{font:700 19px/1.1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
+.rung.base{border-color:var(--accent)}
+.rung.top{background:var(--accent-soft);border-color:var(--accent)}
+.rung.top.short{background:var(--bad-soft);border-color:var(--bad)}
+.rung.top.short .num{color:var(--bad)}
+.up{align-self:center;color:var(--muted);font:600 14px/1 var(--f-mono);padding:3px 0}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){.stat .v,.headline strong{transition:color .2s}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span class="eyebrow">Quota to Action · interactive plan</span>
+    <h1 id="title">Your plan</h1>
+    <p class="muted" id="subtitle"></p>
+  </header>
+
+  <div class="grid">
+    <section class="panel controls" aria-labelledby="ctl-h">
+      <h2 id="ctl-h">Move a number</h2>
+      <p class="note">Start from your baseline. Change one thing and watch what it does. Reset any time.</p>
+      <div id="controls"></div>
+      <div class="btnrow"><button type="button" id="reset">Reset to my baseline</button></div>
+    </section>
+
+    <div class="results">
+      <div class="strip" id="strip"></div>
+
+      <div class="cards">
+        <div class="card land" id="land-card"></div>
+        <div class="card" id="run-card"></div>
+      </div>
+
+      <section class="panel" aria-labelledby="work-h">
+        <h2 id="work-h">The work, step by step</h2>
+        <div class="tbl"><table id="work"></table></div>
+        <p class="note" id="days-note"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="bal-h">
+        <h2 id="bal-h">Keeping the touches balanced</h2>
+        <div class="tbl"><table id="balance"></table></div>
+        <p class="note">If most of your day is first touches, you aren't following up. If it's all follow-ups, next month's pipeline is empty.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="lad-h">
+        <h2 id="lad-h">Does it balance? From your week back up to the target</h2>
+        <p class="note">Read from the bottom. It should land at or above the target.</p>
+        <div class="ladder" id="ladder" role="img"></div>
+        <p class="note" id="ladder-note"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script id="baseline" type="application/json">
+/* BASELINE START: the skill replaces only this block with the rep's numbers */
+{
+  "name": "Jordan Reyes",
+  "period_label": "Q1 2027 (Jan 1 to Mar 31)",
+  "start": "2027-01-01",
+  "end": "2027-03-31",
+  "holidays": ["2027-01-01", "2027-01-18", "2027-02-15"],
+  "slow": ["2027-01-04", "2027-01-08"],
+  "pto_dates": ["2027-03-22", "2027-03-23", "2027-03-24"],
+  "quota": 250000,
+  "target_pct": 100,
+  "in_flight_amount": 290000,
+  "in_flight_count": 6,
+  "deal_size": 48103.23,
+  "accept_rate": 0.704545454545,
+  "opp_win_rate": 0.333333333333,
+  "show_rate": 0.790419161677,
+  "booking_rate": 0.024461696206,
+  "cycle_days": 52,
+  "people_per_account": 2.3,
+  "touches_per_person": 8,
+  "channels": {"Email": 12, "LinkedIn": 10, "Phone": 9},
+  "company": {"deal_size": 38000, "accept_rate": 0.64, "opp_win_rate": 0.3125, "show_rate": 0.78, "booking_rate": 0.022},
+  "fictional": true
+}
+/* BASELINE END */
+</script>
+
+<script>
+/*CALC START*/
+function up(x){ return Math.ceil(x - 1e-6); }
+function d(s){ var p=s.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]); }
+var DAY=86400000;
+function iso(t){ return new Date(t).toISOString().slice(0,10); }
+function countDays(from,to,b,ptoSet){
+  var n=0, hol={}, s0=b.slow?d(b.slow[0]):null, s1=b.slow?d(b.slow[1]):null;
+  (b.holidays||[]).forEach(function(h){hol[d(h)]=1;});
+  for(var t=from;t<=to;t+=DAY){
+    var wd=new Date(t).getUTCDay();
+    if(wd===0||wd===6||hol[t]||ptoSet[t]) continue;
+    n += (s0!==null && t>=s0 && t<=s1) ? 0.5 : 1;
+  }
+  return n;
+}
+function chain(r,dollars){
+  var deals = dollars>0 ? up(dollars/r.deal_size) : 0;
+  var opps=up(deals/r.opp_win_rate), held=up(opps/r.accept_rate), booked=up(held/r.show_rate), touches=up(booked/r.booking_rate);
+  return {deals:deals,opps:opps,held:held,booked:booked,touches:touches};
+}
+function people(perDay,r){
+  if(perDay===null) return {people_per_day:null,accounts_per_week:null,first:null,follow:null};
+  var ppd=perDay/r.touches_per_person;
+  return {people_per_day:up(ppd),accounts_per_week:up(ppd*5/r.people_per_account),first:up(ppd),follow:perDay-up(ppd)};
+}
+function split(total,weights){
+  var keys=Object.keys(weights), sum=keys.reduce(function(a,k){return a+weights[k];},0), out={}, rem=[], used=0;
+  if(!sum) return null;
+  keys.forEach(function(k){ var x=total*weights[k]/sum; out[k]=Math.floor(x); used+=out[k]; rem.push([x-Math.floor(x),k]); });
+  rem.sort(function(a,b){return b[0]-a[0];});
+  for(var i=0;i<total-used;i++) out[rem[i%rem.length][1]]++;
+  return out;
+}
+/* r = the current numbers (baseline with any changes applied) */
+function compute(b,r){
+  var start=d(b.start), end=d(b.end), ptoSet={}, extra=r.extra_pto||0;
+  (b.pto_dates||[]).forEach(function(p){ptoSet[d(p)]=1;});
+  var target=r.quota*r.target_pct/100;
+  var expected=r.in_flight_amount*r.opp_win_rate;
+  var gap=Math.max(0,target-expected);
+  var landBy=end-Math.round(r.cycle_days)*DAY;
+  var fullDays=countDays(start,end,b,ptoSet)-extra;
+  var run=chain(r,target); run.days=fullDays; run.per_day=up(run.touches/fullDays);
+  run.booked_per_day=up(run.booked/fullDays);
+  var land=chain(r,gap); land.days=null; land.per_day=null; land.can=true;
+  if(landBy<start){ land.can=false; }
+  else { land.days=countDays(start,landBy,b,ptoSet); land.per_day=land.touches?up(land.touches/land.days):0; land.booked_per_day=up(land.booked/land.days); }
+  land.land_by=iso(landBy);
+  var realistic = land.can && land.per_day!==null && land.per_day<=2*run.per_day;
+  var comp=null;
+  if(b.company){ var c=Object.assign({},b.company); var cc=chain(c,target); comp=up(cc.touches/fullDays); }
+  var lp=people(land.can?land.per_day:null,r), rp=people(run.per_day,r);
+  var seq=split(r.touches_per_person,b.channels||{}), dayLand=land.can?split(land.per_day,b.channels||{}):null, dayRun=split(run.per_day,b.channels||{});
+  // bottom-up: accounts per week x weeks -> ... -> revenue
+  var lad=null;
+  if(land.can && land.days){
+    var acc=lp.accounts_per_week*land.days/5, ppl=acc*r.people_per_account, t=ppl*r.touches_per_person,
+        bk=t*r.booking_rate, hd=bk*r.show_rate, op=hd*r.accept_rate, dl=op*r.opp_win_rate, rev=dl*r.deal_size;
+    lad={accounts:acc,people:ppl,touches:t,booked:bk,held:hd,opps:op,deals:dl,revenue:rev,total:rev+expected};
+  }
+  var accR=rp.accounts_per_week*fullDays/5, pR=accR*r.people_per_account, tR=pR*r.touches_per_person,
+      revR=tR*r.booking_rate*r.show_rate*r.accept_rate*r.opp_win_rate*r.deal_size;
+  return {target:target,expected:expected,gap:gap,land:land,run:run,realistic:realistic,company_per_day:comp,
+          land_people:lp,run_people:rp,seq:seq,day_land:dayLand,day_run:dayRun,ladder:lad,run_revenue:revR,full_days:fullDays};
+}
+/*CALC END*/
+
+var raw=document.getElementById('baseline').textContent.replace(/\/\*[\s\S]*?\*\//g,'');
+var B=JSON.parse(raw);
+var CONTROLS=[
+  {group:'The number'},
+  {k:'target_pct',label:'Target, % of quota',min:50,max:200,step:5,fmt:function(v){return v+'%';}},
+  {k:'in_flight_amount',label:'Pipeline closing this period',min:0,max:Math.max(1000000,B.in_flight_amount*3),step:5000,fmt:money},
+  {group:'Your rates'},
+  {k:'deal_size',label:'Average deal size',min:Math.round(B.deal_size*0.25/1000)*1000,max:Math.round(B.deal_size*3/1000)*1000,step:500,fmt:money},
+  {k:'accept_rate',label:'Accept rate (meeting to opportunity)',min:0.1,max:1,step:0.005,fmt:pct},
+  {k:'opp_win_rate',label:'Opportunity win rate',min:0.05,max:0.9,step:0.005,fmt:pct},
+  {k:'show_rate',label:'Show rate',min:0.3,max:1,step:0.005,fmt:pct},
+  {k:'booking_rate',label:'Booking rate (touches to meeting)',min:0.002,max:0.1,step:0.0005,fmt:pct2},
+  {k:'cycle_days',label:'Sales cycle, days',min:7,max:180,step:1,fmt:function(v){return v+' days';}},
+  {group:'How you reach out'},
+  {k:'people_per_account',label:'People per account',min:1,max:8,step:0.1,fmt:function(v){return (+v).toFixed(1);}},
+  {k:'touches_per_person',label:'Touches per person (sequence)',min:1,max:20,step:1,fmt:function(v){return v;}},
+  {group:'Your time'},
+  {k:'extra_pto',label:'Extra PTO days (whole period)',min:0,max:20,step:1,fmt:function(v){return v;}}
+];
+function money(v){ return '$'+Math.round(v).toLocaleString('en-US'); }
+function kmoney(v){ return v>=1000? '$'+Math.round(v/1000).toLocaleString('en-US')+'K' : money(v); }
+function pct(v){ return (v*100).toFixed(1)+'%'; }
+function pct2(v){ return (v*100).toFixed(2)+'%'; }
+function num(v){ return Math.round(v).toLocaleString('en-US'); }
+function dec1(v){ return (Math.round(v*10)/10).toLocaleString('en-US'); }
+var base=Object.assign({extra_pto:0},B), cur=Object.assign({},base), BASE_OUT=compute(B,base);
+
+function buildControls(){
+  var host=document.getElementById('controls'), fs=null;
+  CONTROLS.forEach(function(c){
+    if(c.group){ fs=document.createElement('fieldset'); var lg=document.createElement('legend'); lg.textContent=c.group; fs.appendChild(lg); host.appendChild(fs); return; }
+    var id='ctl-'+c.k, w=document.createElement('div'); w.className='ctl';
+    w.innerHTML='<label for="'+id+'">'+c.label+'</label><output id="'+id+'-o" for="'+id+'"></output><input type="range" id="'+id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'"><span class="base" id="'+id+'-b"></span>';
+    fs.appendChild(w);
+    var inp=w.querySelector('input'); inp.value=cur[c.k];
+    inp.addEventListener('input',function(){ cur[c.k]=parseFloat(inp.value); render(); });
+  });
+}
+function syncControls(){
+  CONTROLS.forEach(function(c){ if(c.group) return;
+    var id='ctl-'+c.k, o=document.getElementById(id+'-o'), bEl=document.getElementById(id+'-b');
+    o.textContent=c.fmt(cur[c.k]);
+    var changed=Math.abs(cur[c.k]-base[c.k])>1e-9;
+    o.className=changed?'changed':'';
+    bEl.textContent=changed?'Baseline: '+c.fmt(base[c.k]):'';
+  });
+}
+function delta(now,was,lowerIsBetter){
+  if(now===null||was===null||now===was) return '';
+  var diff=now-was, good=lowerIsBetter?diff<0:diff>0;
+  return '<span class="delta" style="color:var('+(good?'--accent':'--bad')+')">'+(diff>0?'▲ +':'▼ ')+num(diff)+' vs baseline</span>';
+}
+function render(){
+  syncControls();
+  var o=compute(B,cur), L=o.land, R=o.run, bo=BASE_OUT;
+  document.getElementById('title').textContent=B.name+': '+B.period_label;
+  document.getElementById('subtitle').textContent=(B.fictional?'Fictional practice numbers. ':'')+'Move any slider and every number recalculates.';
+  // strip
+  var tgt = cur.target_pct===100 ? money(o.target) : money(o.target)+' ('+cur.target_pct+'% of '+kmoney(cur.quota)+')';
+  document.getElementById('strip').innerHTML=
+    stat('Target',tgt,'quota '+money(cur.quota))+
+    stat('Already in flight',money(o.expected),money(cur.in_flight_amount)+' × '+pct(cur.opp_win_rate)+' win rate')+
+    stat('Still to create',money(o.gap),'target − in flight')+
+    stat('Land-by date',L.can?L.land_by:'Too late',cur.cycle_days+'-day cycle');
+  // land card
+  var lc=document.getElementById('land-card');
+  if(!L.can){
+    lc.innerHTML='<h3>Land this period</h3><span class="pill bad">Can\'t land with new meetings</span><p>A meeting held today closes after '+B.end+'. This period is decided by the pipeline in flight. Shortfall: <b>'+money(o.gap)+'</b>. Two honest moves: pull in deals already in flight, and raise the gap with your manager now.</p>';
+  } else {
+    var pill = o.realistic ? '<span class="pill">Realistic: '+dec1(L.per_day/R.per_day)+'× the steady pace</span>' : '<span class="pill bad">Not realistic: '+dec1(L.per_day/R.per_day)+'× the steady pace</span>';
+    lc.innerHTML='<h3>Land this period: meetings held by '+L.land_by+'</h3>'+pill+
+      '<div class="headline"><div><strong>'+L.per_day+'</strong><span>touches a day</span>'+delta(L.per_day,bo.land.per_day,true)+'</div>'+
+      '<div><strong>'+o.land_people.people_per_day+'</strong><span>new people a day</span>'+delta(o.land_people.people_per_day,bo.land_people.people_per_day,true)+'</div>'+
+      '<div><strong>'+o.land_people.accounts_per_week+'</strong><span>new accounts a week</span>'+delta(o.land_people.accounts_per_week,bo.land_people.accounts_per_week,true)+'</div></div>'+
+      '<p class="note">'+num(L.touches)+' touches over '+dec1(L.days)+' days that count. '+(o.realistic?'':'More than double the steady pace: name the shortfall, pull in deals in flight, tell your manager now.')+'</p>';
+  }
+  // run card
+  var comp = o.company_per_day!==null ? '<p class="note">On the company average: '+o.company_per_day+' touches a day.</p>' : '';
+  document.getElementById('run-card').innerHTML='<h3>Keep it running: the steady pace</h3><span class="pill warn">'+dec1(o.full_days)+' days that count</span>'+
+    '<div class="headline"><div><strong>'+R.per_day+'</strong><span>touches a day</span>'+delta(R.per_day,bo.run.per_day,true)+'</div>'+
+    '<div><strong>'+o.run_people.people_per_day+'</strong><span>new people a day</span>'+delta(o.run_people.people_per_day,bo.run_people.people_per_day,true)+'</div>'+
+    '<div><strong>'+o.run_people.accounts_per_week+'</strong><span>new accounts a week</span>'+delta(o.run_people.accounts_per_week,bo.run_people.accounts_per_week,true)+'</div></div>'+comp;
+  // work table
+  var rows=[['Deals','deal size',L.deals,R.deals],['Opportunities','÷ opportunity win rate',L.opps,R.opps],['Meetings held','÷ accept rate',L.held,R.held],['Meetings booked','÷ show rate',L.booked,R.booked],['Touches','÷ booking rate',L.touches,R.touches]];
+  var w='<tr><th>Step</th><th>How</th><th class="n">Land this period</th><th class="n">Keep it running</th></tr>';
+  rows.forEach(function(x){ w+='<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td class="n">'+(L.can?num(x[2]):'-')+'</td><td class="n">'+num(x[3])+'</td></tr>'; });
+  w+='<tr><td><b>Touches a day</b></td><td>÷ days that count</td><td class="n"><b>'+(L.can?L.per_day:'-')+'</b></td><td class="n"><b>'+R.per_day+'</b></td></tr>';
+  w+='<tr><td>Meetings booked a day</td><td>÷ days that count</td><td class="n">'+(L.can?L.booked_per_day:'-')+'</td><td class="n">'+R.booked_per_day+'</td></tr>';
+  document.getElementById('work').innerHTML=w;
+  document.getElementById('days-note').textContent='Days that count: weekdays, minus holidays ('+(B.holidays||[]).length+'), minus PTO ('+((B.pto_dates||[]).length+(cur.extra_pto||0))+'), with the slow week at half. Land this period: '+(L.can?dec1(L.days):'0')+'. Whole period: '+dec1(o.full_days)+'. Rounded up at every step.';
+  // balance
+  var bal='<tr><th></th><th>Land this period</th><th>Keep it running</th></tr>';
+  bal+='<tr><td>First touches vs follow-ups</td><td>'+(L.can?o.land_people.first+' first, '+o.land_people.follow+' follow-ups':'-')+'</td><td>'+o.run_people.first+' first, '+o.run_people.follow+' follow-ups</td></tr>';
+  if(o.seq){ var sq=Object.keys(o.seq).map(function(k){return o.seq[k]+' '+k;}).join(', ');
+    bal+='<tr><td>Each person\'s '+cur.touches_per_person+'-touch sequence</td><td colspan="2">about '+sq+' (by where your wins came from)</td></tr>';
+    bal+='<tr><td>Day to day</td><td>'+(o.day_land?Object.keys(o.day_land).map(function(k){return o.day_land[k]+' '+k;}).join(', '):'-')+'</td><td>'+Object.keys(o.day_run).map(function(k){return o.day_run[k]+' '+k;}).join(', ')+'</td></tr>'; }
+  document.getElementById('balance').innerHTML=bal;
+  // ladder
+  var lad=document.getElementById('ladder'), ln=document.getElementById('ladder-note');
+  if(o.ladder){
+    var x=o.ladder, ok=x.total>=o.target-0.5, items=[
+      ['base','Start here: what you do','New accounts, '+o.land_people.accounts_per_week+' a week × '+dec1(L.days/5)+' weeks',num(x.accounts)],
+      ['','× '+dec1(cur.people_per_account)+' people per account','People',num(x.people)],
+      ['','× '+cur.touches_per_person+' touches per person','Touches',num(x.touches)],
+      ['','× '+pct2(cur.booking_rate)+' booking rate','Meetings booked',num(x.booked)],
+      ['','× '+pct(cur.show_rate)+' show rate','Meetings held',num(x.held)],
+      ['','× '+pct(cur.accept_rate)+' accept rate','Opportunities',num(x.opps)],
+      ['','× '+pct(cur.opp_win_rate)+' opportunity win rate','Deals won',dec1(x.deals)],
+      ['','× '+money(cur.deal_size)+' deal size','New revenue',kmoney(x.revenue)],
+      ['top'+(ok?'':' short'),'+ '+kmoney(o.expected)+' already in flight',kmoney(x.total)+' against a '+kmoney(o.target)+' target',ok?'✓':'✗']];
+    var h=''; items.forEach(function(it,i){ h+='<div class="rung '+it[0]+'"><span class="op">'+it[1]+'</span><span>'+it[2]+'</span><span class="num">'+it[3]+'</span></div>'; if(i<items.length-1) h+='<div class="up" aria-hidden="true">▲</div>'; });
+    lad.innerHTML=h; lad.setAttribute('aria-label','Bottom up to '+kmoney(x.total)+' against '+kmoney(o.target));
+    ln.textContent= ok ? 'It lands above the target because the plan rounds up to whole deals and whole accounts: a buffer of about '+kmoney(x.total-o.target)+' if a deal slips. The steady pace builds about '+kmoney(o.run_revenue)+' a period.' : 'Short of target: something is off. Check the numbers you changed.';
+  } else {
+    lad.innerHTML='<div class="rung top short"><span>This period can\'t be landed with new meetings. The steady pace builds about '+kmoney(o.run_revenue)+' a period from here.</span><span class="num">✗</span></div>';
+    ln.textContent='';
+  }
+}
+function stat(k,v,s){ return '<div class="stat"><span class="k">'+k+'</span><span class="v">'+v+'</span><span class="s">'+s+'</span></div>'; }
+document.getElementById('reset').addEventListener('click',function(){
+  cur=Object.assign({},base);
+  CONTROLS.forEach(function(c){ if(!c.group) document.getElementById('ctl-'+c.k).value=cur[c.k]; });
+  render();
+});
+buildControls(); render();
+</script>

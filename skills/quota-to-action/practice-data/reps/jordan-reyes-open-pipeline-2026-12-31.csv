@@ -1,0 +1,10 @@
+opportunity_id,stage,amount_usd,first_meeting_date,expected_close_date
+jo-o01,Negotiation,36900,2026-11-17,2027-01-08
+jo-o02,Proposal,71000,2026-12-04,2027-01-25
+jo-o03,Proposal,37200,2026-12-17,2027-02-08
+jo-o04,Evaluation,39000,2026-12-20,2027-02-23
+jo-o05,Evaluation,72100,2026-12-23,2027-03-10
+jo-o06,Discovery,33800,2026-12-26,2027-03-26
+jo-o07,Discovery,54400,2026-12-01,2027-04-12
+jo-o08,Discovery,45100,2026-12-08,2027-04-29
+jo-o09,Discovery,39300,2026-12-15,2027-05-17

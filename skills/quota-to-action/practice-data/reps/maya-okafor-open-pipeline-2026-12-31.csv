@@ -1,0 +1,13 @@
+opportunity_id,stage,amount_usd,first_meeting_date,expected_close_date
+ma-o01,Negotiation,101500,2026-09-20,2027-01-08
+ma-o02,Negotiation,71100,2026-10-02,2027-01-20
+ma-o03,Proposal,115600,2026-10-15,2027-02-02
+ma-o04,Proposal,146400,2026-10-28,2027-02-15
+ma-o05,Evaluation,139500,2026-11-11,2027-03-01
+ma-o06,Evaluation,92200,2026-11-25,2027-03-15
+ma-o07,Discovery,93700,2026-12-06,2027-03-26
+ma-o08,Discovery,175700,2026-12-01,2027-04-12
+ma-o09,Discovery,99700,2026-12-08,2027-04-29
+ma-o10,Discovery,139300,2026-12-15,2027-05-17
+ma-o11,Discovery,105000,2026-12-22,2027-06-02
+ma-o12,Discovery,183000,2026-12-29,2027-06-21

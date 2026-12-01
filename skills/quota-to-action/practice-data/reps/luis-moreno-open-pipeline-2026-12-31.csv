@@ -1,0 +1,7 @@
+opportunity_id,stage,amount_usd,first_meeting_date,expected_close_date
+lu-o01,Negotiation,41800,2026-11-10,2027-01-08
+lu-o02,Proposal,44800,2026-12-05,2027-02-02
+lu-o03,Evaluation,34000,2026-12-23,2027-03-01
+lu-o04,Discovery,29400,2026-12-26,2027-03-26
+lu-o05,Discovery,36100,2026-12-01,2027-04-12
+lu-o06,Discovery,35300,2026-12-08,2027-04-29

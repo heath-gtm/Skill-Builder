@@ -1,0 +1,5 @@
+deal_id,first_meeting_date,close_date,amount_usd,source_channel
+al-001,2026-07-15,2026-09-05,32600,Email
+al-002,2026-08-15,2026-10-11,39600,Phone
+al-003,2026-10-15,2026-11-18,33900,Phone
+al-004,2026-10-08,2026-11-13,42700,Email

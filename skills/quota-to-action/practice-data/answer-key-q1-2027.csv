@@ -1,0 +1,9 @@
+rep,deal_size,accept_rate,opp_win_rate,show_rate,booking_rate,cycle_days,in_flight_opps,in_flight_amount,in_flight_expected,still_to_create,land_by,land_days,land_deals,land_opps,land_held,land_booked,land_touches,land_per_day,land_people_per_day,land_accounts_per_week,land_first_touches,land_follow_ups,run_days,run_touches,run_per_day,run_people_per_day,run_accounts_per_week,run_first_touches,run_follow_ups,company_avg_per_day,lever,lever_basis,lever_now,lever_half_gap,lever_run_per_day
+Jordan Reyes,48103,70.5,33.3,79.0,2.45,52,6,290000,96667,153333,2027-02-07,21.5,4,12,18,23,941,44,6,12,6,38,55.5,1350,25,4,7,4,21,39,accept,your best quarter,70.45,75.61,23
+Sam Patel,29979,73.0,43.0,73.3,3.2,36,5,150000,64500,185500,2027-02-23,32.5,7,17,24,33,1033,32,6,14,6,26,55.5,1252,23,4,10,4,19,39,show,company average,73.26,75.63,22
+Maya Okafor,134280,67.1,21.3,86.4,1.2,110,7,760000,161702,258298,2026-12-11,0,2,10,15,18,1500,can't land: cycle too long,,,,,56.5,2833,51,6,7,6,45,64,book,company average,1.2,1.7,36
+Luis Moreno,36288,66.9,20.3,70.2,3.1,60,4,150000,30380,149620,2027-01-30,19.0,5,25,38,55,1775,94,14,34,14,80,46.0,1775,39,6,14,6,33,33,opp_win,company average,20.25,25.75,31
+Priya Shah,13634,70.6,41.6,81.3,2.6,23,2,30000,12468,107532,2027-03-08,37.5,8,20,29,36,1386,37,8,25,8,29,54.5,1540,29,6,20,6,23,23,show,your best quarter,81.34,82.14,28
+Tom Becker,37614,42.9,46.7,72.9,1.9,63,4,160000,74667,75333,2027-01-27,18.0,3,7,17,24,1263,71,9,18,9,62,56.0,1526,28,4,7,4,24,22,accept,company average,42.86,53.43,23
+Ava Lindqvist,37200,56.0,28.6,73.5,1.7,45,2,60000,17143,117857,2027-02-14,26.5,4,14,25,34,2000,76,10,24,10,66,58.5,2000,35,5,11,5,30,21,book,company average,1.7,1.95,30
+Marcus Hill,35618,61.2,32.7,80.2,2.2,58,5,180000,58846,121154,2027-02-01,14.5,4,13,22,28,1274,88,11,24,11,77,55.5,1820,33,5,9,5,28,28,accept,company average,61.18,62.59,32

@@ -1,0 +1,9 @@
+metric,company_average
+average_deal_size_usd,38000
+accept_rate_meeting_held_to_opportunity,0.64
+opportunity_win_rate,0.3125
+show_rate,0.78
+booking_rate,0.022
+sales_cycle_days,60
+contacts_per_account,2.3
+touches_per_contact_in_sequence,8
