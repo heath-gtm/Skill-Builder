@@ -15,4 +15,9 @@ cp -r Skill-Builder/skills/* ~/.claude/skills/
 ```
 
 ## What is inside
+- `skills/`: every skill, one folder each. This is what the install lines above use.
+- `plugins/`: the same skills packaged as Claude Code plugins.
+- `plugins.json`: the bundles.
+- `scripts/` and `templates/`: the tools used to build and check them.
+
 Each skill has a "Customize this for yourself" block. Set your CRM, your fields, your thresholds. See `plugins.json` for the bundles. Built by an operator. Customize them, break them, make them better.
