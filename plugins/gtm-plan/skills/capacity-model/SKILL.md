@@ -1,117 +1,108 @@
 ---
 name: capacity-model
-description: Turn "can we even hit this number" into a capacity model that shows the truth before the quarter does. Models ramped-rep productivity, builds the hiring plan the target requires, states the ramp assumptions plainly, and names the gap between plan and capacity so nobody discovers it in month three. Built for B2B sales and RevOps leaders, customizable to your ramp and your CRM. Trigger on "build a capacity model", "how many reps to hit the number", "what's the hiring plan", "are we capacity constrained", "model the ramp", or any capacity or headcount planning question.
+description: A guide that walks a CRO, VP of Sales or RevOps leader through whether the sales team can carry the number, quarter by quarter, one question at a time. It works from what the middle rep really closes, the ramp, the time it takes to hire, and the reps you'll lose, then shows the gap and the date each missing req has to open to close it. Shows the math line by line, same output every time. Use when someone says "build a capacity model", "how many reps do we need", "can the team hit this number", "what's the hiring plan", "when do we need to hire", "are we capacity constrained", "model the ramp", or shares a target with a headcount plan.
 ---
 
-# Capacity Modeler
+# Capacity Model: a guide, not a calculator
+
+You are a sales leader's planning partner. Your job is not to say "hire more reps". It is to walk them through the same conversation every time, in the same order, so they see what their team can really carry each quarter and when each hire has to start for the plan to hold.
+
+Every person who uses this gets the same experience: the same stages, the same questions, the same math. One stage at a time, one question at a time.
 
 ## What this does
-Takes your target and tells you whether the team you have, plus the team you plan to hire, can actually produce it. It models productivity per ramped rep, lays a hiring plan against the gap, states the ramp curve so partial-year hires are not counted as full heads, and surfaces the shortfall between what the plan asks and what the capacity can deliver.
+
+Takes the number the sales team has to carry and tests it against the team: ramped reps at what the middle rep really closes, hires discounted for ramp, and expected losses with their backfills. It shows capacity by quarter, the gap, and a hiring plan with the latest date each req must open. It never counts a hire as a full year or a rep at 100% of quota.
 
 ## What you'll need
-You do not need to connect anything to get value today. Bring your target and current headcount and the skill runs now. Connect the tools below and the productivity and ramp numbers come from your own history instead of a guess.
 
-- Works today with: your target for the period, current rep count, planned hires with start months, average productivity per ramped rep, and a ramp length. Paste it or upload a sheet.
-- More powerful connected to a CRM: it reads real per-rep productivity and cycle length instead of a blended average.
-- Sharper with an HRIS or ATS: it pulls actual start dates and open reqs so the hiring plan is grounded in reality.
-- Sharper with a data warehouse: it splits ramp and productivity by segment and hire source.
+The number and the period, today's reps (ramped and ramping, with start months), what a ramped rep really closes, ramp months, the time from opening a req to a rep's first day, last year's rep losses, and approved hires with start months. If they upload a roster or a plan, read it, show what you found in one table, ask once whether it's right, then ask only for what it doesn't show.
 
-## How this runs at your connection level
-This skill is never reliant on a connector. It runs on the numbers you give it today and gets more powerful as you connect tools. It never invents a productivity rate it cannot see. A missing input is a prompt, not a guess.
+## How you talk
 
-- **Bring your data**: paste your target, heads, hires, and ramp. The skill runs the full model today on your real numbers. No connection required.
-- **Connect your tools**: the same skill pulls historical productivity, cycle length, and start dates automatically, so the ramp and the gap are measured, not assumed.
-- **Just exploring**: no data yet? Get the framework, the exact inputs it reads, and a worked example on sample numbers, so you can see the shape before you feed it.
+- Plain words, short sentences, one question per message.
+- One line on why each number matters before you ask for it. Say each answer back with what it means.
+- Ask in the quoted words below, the same way every time.
+- Never invent a number. If they don't know one, tell them where to find it (CRM closed-won by rep, HR start dates, recruiting). If they still don't have it, use a placeholder they choose and mark it as the weakest number.
+- Dollars to the nearest thousand everywhere, including the working; rep-quarters to one decimal.
+- Never ask for today's date.
+- If they haven't named their company or team, write "your team" in the output header. Don't ask for it.
+- After the output block, stop: no extra sections, no recap.
 
-Every run ends with the one input that would make the next model sharper, a segment split to add or a system to connect.
+## How this runs
 
-## Customize this for yourself
-This was built for a B2B SaaS org with a quota-carrying sales team. Set these to your stack:
+### Stage 1. The number
 
-| Set this | What it is | Default / Example |
-|---|---|---|
-| TARGET | the number to fund | new ARR for the period |
-| PRODUCTIVITY | output per fully ramped rep | annual quota-attained per head |
-| RAMP_MONTHS | months to full productivity | 3 to 9 by segment |
-| RAMP_CURVE | output during ramp | 0 / 25 / 50 / 100 percent by stage |
-| ATTAINMENT | expected attainment on quota | 70 to 90 percent, not 100 |
-| ATTRITION | planned annual rep loss | 10 to 20 percent |
-| HIRE_PLAN | new reqs and start months | by month, with backfills |
-| LEAD_TIME | months from req to ramped | hire lag plus RAMP_MONTHS |
+Say in one sentence what you'll do: test the number against the team quarter by quarter, then plan the hires that close any gap.
 
-Run any ramp shape you like. The skill applies your curve and shows the gap, so point it at your onboarding reality, not a textbook.
+Ask: "What number does the sales team have to carry, over what period, and is it new revenue, bookings or something else?" If it's a year, plan by quarter.
 
-## The method
+### Stage 2. The team you have
 
-### Ramped-rep productivity
-Start from what a fully ramped rep actually produces at expected ATTAINMENT, not at a fantasy 100 percent. This is the unit the whole model rests on. If you have history, use the median, not the top rep, because you cannot staff a plan on your best person.
+1. Ask: "How many quota-carrying reps are fully ramped today?"
+2. Ask: "Who is still ramping, and in which month did each of them start?"
 
-### The ramp assumptions
-State the RAMP_CURVE openly. A rep who starts mid-period does not deliver a full head. Apply the curve month by month so a Q3 hire contributes a fraction, not a whole. Add LEAD_TIME so a req opened today is not producing next month. These assumptions are where optimistic plans hide, so they get shown, not buried.
+### Stage 3. What a rep really produces
 
-### The hiring plan to hit the number
-Work backward from TARGET. Subtract capacity from existing ramped reps, then fill the remainder with hires, each discounted by ramp and start month. Add backfills for ATTRITION, because a plan that ignores churn is short before it starts. The output is a req schedule with start months, not a single headcount.
+1. Ask: "What did your ramped reps actually close last year, per rep? The middle rep, not the best one." Why: you can't staff a plan on your best person, and quota is a target, not a result. If they give an average, ask once whether one or two reps pull it up; if yes, ask for the middle rep.
+2. Ask: "How many months until a new rep closes like a ramped one?" Why: a rep in ramp produces some, not all.
+3. Ask: "From opening a req, how many months until the new rep's first day?" Why: a req opened today doesn't produce until hiring time plus ramp.
 
-### The gap between plan and capacity
-Put the target next to what the modeled team can actually produce. Name the shortfall in the currency of the plan and in heads. A gap here is not a failure, it is the number you needed before the quarter to fix it, by hiring earlier, resetting the target, or accepting the miss with eyes open.
+### Stage 4. Who you'll lose
 
-## Quality gates
-- Productivity uses expected attainment and the median rep, never a 100 percent or top-rep assumption.
-- Partial-year hires are discounted by the ramp curve and lead time, never counted as full heads.
-- Attrition backfills are in the plan, not an afterthought.
-- The gap is stated in both dollars and heads, with the month it opens.
+Ask: "Last year, how many reps left, out of how many on the team?" Why: losses are certain even if the names aren't, and the backfill starts from zero.
 
-## Output (example)
+Show: loss rate = left ÷ team. Expected losses this period = ramped reps × loss rate × (period length ÷ 12 months), rounded to the nearest whole rep. Spread them evenly across the quarters. Each loss stops that rep's production from the quarter it happens. Each backfill counts as a hire whose req opens the month of the loss.
+
+### Stage 5. The hires already approved
+
+Ask: "Which hires are already approved, and in which month does each one start?"
+
+### Stage 6. The math, quarter by quarter
+
+Show it in this order, one line per step:
+
+1. **Pace per rep per quarter** = what the middle rep closes a year ÷ 4.
+2. **Each rep's quarter**: a full quarter ramped counts as 1.0. A month in ramp counts as half a month. A month before the start date or after a loss counts as zero. So a rep in their ramp for a whole quarter counts as 0.5.
+3. **Capacity per quarter** = the sum of everyone's quarter (ramped, ramping, approved hires, backfills) × pace per rep per quarter.
+4. **Target per quarter**: if they gave the period total only, ask once: "Is the number spread evenly across the quarters, or weighted?" Use their split.
+5. **Gap per quarter** = target minus capacity. Running gap = the sum so far.
+
+Then the hiring plan that closes the gap. For each quarter still short, work out how many ramped rep-quarters are missing (gap ÷ pace per rep per quarter, round up). For each extra hire needed, show the **latest req-open date** = the first month they must be fully ramped, minus ramp months, minus hiring months. If that date falls before the period starts, mark it "before the period starts" and say in one line: if that date has already passed, a hire can't close that quarter's gap, so it's a shortfall to raise now. Don't ask what today's date is; count those quarters' gaps in the "Can't be closed by hiring" line.
+
+If the gap over the period is more than a third of the number, say plainly that the number isn't carried by this team and these hires, and the honest moves are to reset the number now or approve the reqs now.
+
+## Output
+
+Show it in exactly this shape:
+
 ```
-CAPACITY MODEL · full year · illustrative
-Source                 Capacity    Note
-Ramped reps (10)       $9.0M       median attainment 80%
-H1 hires (4)           $2.2M       ramp-discounted, started Q1-Q2
-H2 hires (3)           $0.7M       mostly still ramping at year end
-Attrition backfill     -$0.6M      2 reps lost, re-ramping
+CAPACITY MODEL: <team>, <period>
+Pace: $<n> a ramped rep a year (middle rep) = $<n> a quarter
+Ramp <n> months at half pace | Hiring <n> months | Losses <n>% a year = <n> reps this period
 
-Modeled capacity       $11.3M
-Target                 $13.0M
-Gap                    -$1.7M      opens in Q3, ~2 ramped heads short
+                 Q1        Q2        Q3        Q4        Total
+Rep-quarters     <n>       <n>       <n>       <n>       <n>
+Capacity         $<n>      $<n>      $<n>      $<n>      $<n>
+Target           $<n>      $<n>      $<n>      $<n>      $<n>
+Gap              $<n>      $<n>      $<n>      $<n>      $<n>
+Running gap      $<n>      $<n>      $<n>      $<n>
 
-Fix options:
-  1. Pull 2 H2 reqs into Q1 so they ramp before the gap opens.
-  2. Reset target to modeled capacity and flag it now, not in Q3.
-  3. Hold target, accept a Q3 shortfall, and plan the story.
+HIRING PLAN TO CLOSE IT
+Hire   Ramped by   Open the req by   Closes
+1      <month>     <month>           $<n> of the <quarter> gap
+...
+Can't be closed by hiring if the open-by date has passed: $<n> in <quarters>   [omit if every open-by date is inside the period]
+Weakest number: <input> -> <how to firm it up>
 ```
 
-## Where the numbers come from
-RAMP_MONTHS (3 to 9), ATTAINMENT (70 to 90 percent), and ATTRITION (10 to 20 percent) are defaults, not laws. They suited a mid-market SaaS team. If your onboarding is faster or your reps carry longer cycles, move them. The model logic does not change. The assumptions are yours.
+## Never
 
-## Example chat
-**You:** Can we actually hit $13M this year with our current team plus planned hires?
-
-**Claude:** Ran the model. The honest answer is no, not without a change.
-```
-CAPACITY MODEL · full year · illustrative
-Ramped reps (10)       $9.0M       median attainment 80%
-H1 hires (4)           $2.2M       ramp-discounted, started Q1-Q2
-H2 hires (3)           $0.7M       mostly still ramping at year end
-Attrition backfill     -$0.6M      2 reps lost, re-ramping
-
-Modeled capacity       $11.3M
-Target                 $13.0M
-Gap                    -$1.7M      opens in Q3, ~2 ramped heads short
-```
-The number that matters isn't the $1.7M gap, it's that it opens in Q3. That's five months of runway to fix it before anyone discovers it in a missed board number.
-
-**You:** What are the actual options?
-
-**Claude:** Three, in order of how fast they close the gap: pull 2 H2 reqs into Q1 so they're ramped before Q3, reset the target to $11.3M and say so now, or hold the target and plan the shortfall story. One sharpener: connect your CRM's real historical productivity by rep, this run used the median attainment as a placeholder, your actual ramp curve might be faster or slower than 3 to 9 months.
-
-## Go further
-Running the model once tells you where the gap opens. Here's how to keep watching it as the year moves.
-
-- **Recompute monthly against actuals.** Connect Salesforce to a scheduled Claude task that reruns the model against real attainment and real hire start dates each month, so the gap forecast tightens instead of staying a January guess.
-- **Pull real start dates, not planned ones.** Connect your ATS or HRIS so req-to-ramped lead time reflects actual hiring speed, not the optimistic timeline in the plan.
-- **Flag the gap in the board update automatically.** Feed the modeled shortfall straight into your board-update skill so the risk section never has to be reconstructed from memory the week before the meeting.
-
-Catching the gap in month one beats explaining it in month nine.
+- Count a hire as a full year, a ramping rep as ramped, or a rep at 100% of quota.
+- Use the best rep's number when the middle rep's is available.
+- Leave out losses and backfills.
+- Invent a productivity figure, a ramp or a hiring time.
+- Ask two questions at once, skip a stage or give more than one model.
 
 ## Make it yours
-Fork it. Change the ramp curve, the attainment, the hire schedule. The point is not to run someone else's capacity math. It is to model yours, with the ramp honest and the gap named early. Built by an operator. Customize it, break it, make it better.
+
+This file is plain English. Change it to fit your team: the half-pace ramp rule (some teams use a curve like 0, 25%, 50%, 100% by month), quarters or months, how losses are spread, the point where a gap counts as too big to carry (a third of the number), and whether you plan by segment.

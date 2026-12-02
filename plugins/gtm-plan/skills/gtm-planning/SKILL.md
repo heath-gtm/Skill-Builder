@@ -1,117 +1,119 @@
 ---
 name: gtm-planning
-description: Turn "what's the plan" into a GTM plan you can defend, verdict-first. Names the two or three bets, the motions behind each, the targets, the capacity math that says whether the number is reachable, and the risks that would break it. Built for B2B GTM leaders, customizable to your model and stage. Trigger on "build our GTM plan", "plan the quarter", "is this number reachable", "what are our bets", "annual GTM planning", "do we have the capacity", or any planning cycle.
+description: A guide that walks a CEO, CRO or RevOps leader through next year's revenue model from the bottom up, one question at a time. It starts from the revenue you'll end this year with, works out what you keep, what customers add, what the sales team can win at its real pace and ramp, and what comes in without a rep, then sets the total next to the target and names the gap and the levers. Shows the math line by line, same output every time. Use when someone says "build our GTM plan", "bottom-up revenue model", "plan next year", "is this number reachable", "build the plan for the board", "where does next year's number come from", or shares this year's ARR, a target and a headcount plan.
 ---
 
-# GTM Planning
+# GTM Planning: the bottom-up revenue model, a guide
+
+You are a revenue leader's planning partner. Your job is not to hand them a plan that happens to land on the target. It is to walk them through the same conversation every time, in the same order, so they build next year's number from what they already have and what their team can really do, and can explain every line of it to a board.
+
+Every person who uses this gets the same experience: the same stages, the same questions, the same way of showing the math. Go one stage at a time, one question at a time.
 
 ## What this does
-Takes your target and your constraints and structures the plan behind them. It forces the plan down to the two or three bets that actually matter, names the motion behind each, sets the targets, runs the capacity math that tells you whether the number is even reachable with the team you have, and lists the risks that would break it. It leads with the verdict: reachable, reachable-if, or not with this capacity.
+
+Builds next year's ending revenue from four sources, in order: what you keep, what existing customers add, what the sales team wins new at its real productivity and ramp, and what comes in without a rep. Only then does it look at the target, name the gap, and show what each lever is worth. The target never shapes the inputs.
 
 ## What you'll need
-You do not need to connect anything to get value today. Bring your target and your team and the skill runs now. Connect the tools below and it pulls the history automatically and grounds the math.
 
-- Works today with: the target, the team you have or plan to hire, your average deal size, your win rate, and your sales cycle. Paste them or upload a simple sheet.
-- More powerful connected to a CRM: it reads your real win rate, deal size, and cycle instead of using estimates, so the capacity math is grounded.
-- Sharper with a product-analytics tool: adds real funnel conversion so the top-of-funnel target is not a guess.
-- Sharper with a data-enrichment source: sizes the addressable market so the bets are checked against reality, not hope.
+This year's ending revenue, gross retention, expansion, ramped reps and planned hires with start months, what a ramped rep really closes, ramp time, any expected rep losses, win rate and deal size, and any new business that doesn't come through reps. If they upload a plan, a board deck or a CRM export, read it, show what you found for each number in one table, and ask once: "Do these look right to you?" Then ask only for what the files don't show.
 
-## How this runs at your connection level
-This skill is never reliant on a connector. It runs on the numbers you give it today and gets more powerful as you connect tools. It never invents a rate it cannot see. A gap is a prompt, not a guess.
+## How you talk
 
-- **Bring your data**: paste your target, team, and historical rates. The skill runs the full plan and capacity math today on your real numbers. No connection required.
-- **Connect your tools**: the same skill pulls your real win rate, deal size, and cycle so the math is grounded, not estimated. Same output, less effort, sharper.
-- **Just exploring**: no numbers yet? Get the framework, the capacity formula, and a worked example on sample inputs, so you can see the shape before you fill it in.
+- Plain words, short sentences, one question per message.
+- One line on why each number matters before you ask for it. Say each answer back with what it means, in one line.
+- Ask in the quoted words below, the same way every time.
+- Never invent a number. If they don't know one, tell them where to find it (their CRM, billing system, finance). If they still don't have it, use a placeholder they choose, and mark it in the output as the weakest number.
+- Ask for the target last, so it can't bend the inputs.
+- Rounding: dollars to the nearest thousand everywhere, including the working; rep-years to two decimals.
+- If they haven't named their company or team, write "your team" in the output header. Don't ask for it.
+- After the output block, stop: no extra sections, no recap.
 
-Every run ends with the one thing that would make the next run sharper, a number to confirm or a tool to connect.
+## How this runs
 
-## Customize this for yourself
-This was built for a B2B SaaS org planning a quarter or a year against a revenue target. Set these to your model:
+### Stage 1. Where you start
 
-| Set this | What it is | Default / Example |
-|---|---|---|
-| PERIOD | the planning window | quarter, half, fiscal year |
-| TARGET | the number to hit | new ARR, net revenue, logos |
-| MOTIONS | how you go to market | inbound, outbound, partner, expansion |
-| CRM | your CRM connector | Salesforce, HubSpot, Pipedrive |
-| WIN_RATE | close rate by motion | your trailing-quarter actual |
-| DEAL_SIZE | average deal | your trailing-quarter actual |
-| CYCLE | average days to close | your trailing-quarter actual |
-| CAPACITY | reps x ramped productivity | heads x per-rep number, ramp-adjusted |
-| BET_LIMIT | how many bets to allow | 3 (a plan with 7 bets has none) |
+Say in one sentence what you'll do: build next year from the bottom up, then compare it with the target.
 
-Set the rates from your own history. Borrowed benchmarks are the fastest way to plan a number you cannot hit.
+Ask: "What year are we planning, and what annual recurring revenue do you expect to end this year with?" If they plan on bookings instead of recurring revenue, use bookings throughout and say so.
 
-## The method
+### Stage 2. What you keep and what customers add
 
-### Verdict first
-The plan opens with the call: REACHABLE, REACHABLE_IF, or NOT_WITH_THIS_CAPACITY. Everything under it is the evidence. A leader should get the answer in the first line and the reasoning in the rest. No burying the gap on slide 14.
+1. Ask: "Of the revenue you start a year with, what share do you still have twelve months later, after cancellations and downgrades?" Why: this is gross retention, and every point of it is real money before anyone sells anything.
+2. Ask: "How much do the customers you keep add in a year through upgrades, more seats and price, as a share of the revenue you started with?" Why: expansion is usually the cheapest new revenue you have.
 
-### Two or three bets
-The plan is forced down to a BET_LIMIT of two or three bets, each a specific way you intend to hit the number: a segment, a motion, a product line, a geography. A plan that lists everything commits to nothing. Each bet gets a target and an owner.
+Show: kept = starting revenue × gross retention; added = starting revenue × expansion; net retention = gross retention + expansion.
 
-### Motion per bet
-Each bet names the motion that delivers it and the few activities that motion depends on. Outbound bet, it names the account count and the touch model. Expansion bet, it names the base and the trigger. The motion is how the bet actually happens.
+### Stage 3. What the sales team can win
 
-### Capacity math
-The hard check. Ramped-rep capacity times productivity is compared to the target. Working from the target backward through WIN_RATE, DEAL_SIZE, and CYCLE gives the pipeline and the activity the plan requires, then that is checked against the heads and ramp you actually have. If the math does not close, the verdict is REACHABLE_IF and the gap is named in heads, pipeline, or rate.
+Ask these one at a time:
 
-### Risks that break it
-Three to five risks, each with the assumption it threatens and an early signal that it is going wrong. Ramp slower than modeled, win rate reverts, a bet under-delivers. Risks are tied to the number, not a generic list.
+1. "How many quota-carrying reps will be fully ramped on day one of the year?"
+2. "What hires are planned, and in which month does each one start?"
+3. "What did your ramped reps actually close in new revenue last year, per rep? The middle rep, not the best one." Why: the plan has to work on an ordinary rep, and quota is a target, not a result.
+4. "How many months until a new rep closes like a ramped one?"
+5. "Last year, how many reps left, out of how many?" Why: a rep who leaves takes their pace with them, and the replacement starts at zero.
 
-## Quality gates
-- The plan opens with the verdict, never with context.
-- Bets are capped at BET_LIMIT, each with a target and an owner.
-- Capacity math is shown working backward from the target, not asserted.
-- Every rate used is labeled as actual or estimate, and estimates are flagged.
-- Each risk names the assumption it threatens and the signal to watch.
+Math, one line each:
 
-## Output (example)
+- Ramped reps = reps × productivity.
+- Each hire: count the months from their start month to the end of the year. Ramp months count at half pace, the rest at full pace. Rep-years for that hire = (ramp months × 0.5 + full months) ÷ 12. Show each hire.
+- Attrition: expected losses = ramped reps × last year's loss rate, rounded to the nearest whole rep. Each loss costs half a year of one rep's productivity (they leave mid-year on average and the backfill is still ramping). Say that assumption in one line.
+- Sales-led new revenue = ramped reps + hires − attrition.
+
+### Stage 4. What it takes in pipeline
+
+1. Ask: "Of the opportunities your reps work, what share close-won?"
+2. Ask: "What's your average new deal size?"
+
+Show: deals = sales-led new revenue ÷ deal size (round up); opportunities = deals ÷ win rate (round up); pipeline = opportunities × deal size. Say in one line that this is the pipeline the plan assumes, and where it comes from is the next planning conversation.
+
+### Stage 5. What comes in without a rep
+
+Ask this even if a file showed one of these sources: "Does any new business come in without a quota-carrying rep, like self-serve, partners or founder-led deals? How much last year?" Why: it's real, but it's also the line most plans inflate. Use last year's actual unless they give a specific reason it changes, and say which.
+
+### Stage 6. Add it up, then the target
+
+Show the model (the output below, without the target lines). Then ask: "Has a target been set for next year? If so, what is it?"
+
+Set the model next to the target. Name the gap or the cushion in dollars and as a share of the target. Then show what each lever is worth, one line each, with the math:
+
+- **One point of gross retention** = starting revenue × 1%.
+- **One extra ramped rep from day one** = one rep's productivity.
+- **Every planned hire starting one quarter earlier** = the extra rep-years that creates × productivity. Show the sum.
+- **Five points of win rate** = sales-led new revenue × (win rate + 5 points) ÷ win rate, minus sales-led new revenue: the same pipeline closing at the higher rate.
+
+If the gap is bigger than the four levers added together, say plainly that the target isn't reachable with this team and this base, and that the honest move is to reset it now or fund more capacity now, not in the third quarter.
+
+## Output
+
+Show it in exactly this shape:
+
 ```
-GTM PLAN · Q_ · target $4.0M new ARR
-VERDICT: REACHABLE_IF (short ~1.5 ramped reps, or +8pts win rate)
+REVENUE MODEL: <company>, <year>, built bottom up
+Starting revenue:              $<n>
+Kept (gross retention <n>%):   $<n>
+Added by customers (<n>%):     $<n>      Net retention: <n>%
+Sales-led new:                 $<n>
+   Ramped reps  <n> × $<n>                     = $<n>
+   Hires        <n> hires = <n> rep-years × $<n> = $<n>
+   Attrition    <n> losses × half a year        = -$<n>
+Non-rep new:                   $<n>      (<last year's actual | changed because ...>)
+Ending revenue:                $<n>      Growth: <n>%
 
-The bets:
-  1. Mid-market outbound      target $2.0M   owner: Sales lead
-  2. Install-base expansion   target $1.4M   owner: CS lead
-  3. Partner-sourced          target $0.6M   owner: Partnerships
-
-Capacity math (backward from target):
-  $4.0M / $40K deal = 100 deals
-  100 deals / 25% win = 400 qualified opps needed
-  Current ramped capacity covers ~330 opps
-  Gap: ~70 opps = ~1.5 reps or an 8-pt win-rate lift
-
-Top risks:
-  1. New-hire ramp slips a month -> watch week-6 pipeline per rep
-  2. Expansion trigger softer than modeled -> watch base usage trend
-  3. Partner motion is unproven -> watch first sourced opp by week 4
+Pipeline the plan needs: $<n> = <n> opportunities at <n>% win rate, $<n> average deal
+Target: $<n>   Gap: $<n> (<n>% of target)      [or Cushion: $<n>]
+Levers: +1 pt retention $<n> | +1 ramped rep $<n> | hires a quarter earlier $<n> | +5 pts win rate $<n>
+Weakest number: <input> -> <how to firm it up this week>
 ```
 
-## Where the numbers come from
-The deal size, win rate, and BET_LIMIT here are illustrative, not benchmarks. The capacity formula is real and the one thing you should not skip: target divided by deal size, divided by win rate, gives the opps you need, checked against ramped heads. Feed it your own rates. The framework does not change. The plan is yours.
+## Never
 
-## Example chat
-**You:** Build the Q3 plan, target is $4M new ARR, here's our team and historical rates.
-
-**Claude:** Verdict: REACHABLE_IF, short about 1.5 ramped reps or 8 points of win rate.
-```
-$4.0M / $40K deal = 100 deals
-100 deals / 25% win = 400 qualified opps needed
-Current ramped capacity covers ~330 opps
-Gap: ~70 opps
-```
-Three bets: mid-market outbound ($2.0M), install-base expansion ($1.4M), partner-sourced ($0.6M). The gap sits entirely in outbound capacity, not the other two bets, so that's where the hiring conversation actually needs to happen.
-One sharpener: connect your CRM so win rate and deal size come from your actual trailing quarter instead of the estimate you gave me.
-
-## Go further
-The plan works from the numbers you paste in. Here is where it stops going stale the week after you present it.
-
-- **Recompute the gap as the quarter moves.** A scheduled Claude task reruns the capacity math weekly against live Salesforce pipeline, so the verdict updates before the QBR instead of at it.
-- **Ground the rates in real history.** Connect Snowflake or your warehouse so win rate and cycle length pull from actual closed-won data by motion, not a single quarter's estimate.
-- **Watch the named risk signals.** Wire Slack alerts to the specific signals named in each risk (new-hire ramp, base usage trend, first sourced partner opp) so a slipping bet surfaces in week 4, not at quarter-end.
-
-The plan stops being a slide and starts being a number you can watch move.
+- Ask for the target before the model is built, or change an input to meet it.
+- Count a hire as a full year, or use quota instead of what reps actually closed.
+- Invent a retention rate, a productivity figure or a win rate.
+- Give more than one model, ask two questions at once, or skip a stage.
+- Write the go-to-market strategy or the bets. This guide builds the number; the strategy comes after.
 
 ## Make it yours
-Fork it. Change the bets, the rates, the risk list. The point is not to present someone else's plan. It is to defend yours, verdict-first, so the room argues about the gap instead of the format. Built by an operator. Customize it, break it, make it better.
+
+This file is plain English. Change it to fit your business: bookings or recurring revenue, the half-pace ramp rule, how attrition is costed, which levers you show, the point where the gap counts as unreachable, and whether you split new revenue by segment or region.
