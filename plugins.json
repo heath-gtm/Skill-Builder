@@ -1,5 +1,1298 @@
 {
+  "sections": [
+    {
+      "slug": "plan",
+      "name": "Plan the number",
+      "job": "Size the market, build the revenue model, and turn the number into capacity, quota, territories and a forecast."
+    },
+    {
+      "slug": "aim",
+      "name": "Aim the team",
+      "job": "Decide who to sell to, why they buy, and how you win and lose."
+    },
+    {
+      "slug": "engine",
+      "name": "Build the engine",
+      "job": "Create pipeline: lists, signals, outbound, marketing programs, partners and routing."
+    },
+    {
+      "slug": "win",
+      "name": "Win the deal",
+      "job": "Run each deal from first meeting to signature."
+    },
+    {
+      "slug": "keep",
+      "name": "Keep and grow",
+      "job": "Onboard, renew, save and expand the customers you have."
+    },
+    {
+      "slug": "team",
+      "name": "Build the team",
+      "job": "Hire, ramp and coach the people who carry the number."
+    },
+    {
+      "slug": "run",
+      "name": "Run the business",
+      "job": "Inspect the pipeline, report the number, keep the data clean and make the calls."
+    },
+    {
+      "slug": "bench",
+      "name": "Builder's bench",
+      "job": "Prompts, judges and working tools that help in every seat."
+    }
+  ],
+  "seats": [
+    {
+      "slug": "investor",
+      "name": "Investor"
+    },
+    {
+      "slug": "ceo",
+      "name": "CEO"
+    },
+    {
+      "slug": "cro",
+      "name": "CRO / VP Sales"
+    },
+    {
+      "slug": "revops",
+      "name": "RevOps"
+    },
+    {
+      "slug": "manager",
+      "name": "Sales manager"
+    },
+    {
+      "slug": "ae",
+      "name": "AE"
+    },
+    {
+      "slug": "cs",
+      "name": "CS / AM"
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing"
+    }
+  ],
+  "skills": {
+    "size-the-market": {
+      "section": "plan",
+      "seats": [
+        "investor",
+        "ceo",
+        "cro",
+        "marketing"
+      ],
+      "job": "Count your market from the ground up: accounts that fit, times what each one is worth.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "gtm-planning": {
+      "section": "plan",
+      "seats": [
+        "ceo",
+        "cro",
+        "revops",
+        "investor"
+      ],
+      "job": "Build next year's revenue model bottom up: what you keep, what you grow, what you have to win new.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "capacity-model": {
+      "section": "plan",
+      "seats": [
+        "cro",
+        "revops",
+        "ceo"
+      ],
+      "job": "Find out whether the team you have, at the ramp you get, can carry the number.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "comp-quota-plan": {
+      "section": "plan",
+      "seats": [
+        "cro",
+        "revops"
+      ],
+      "job": "Set quota and pay so the plan adds up for the company and is fair to the rep.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "territory-design": {
+      "section": "plan",
+      "seats": [
+        "cro",
+        "revops",
+        "manager"
+      ],
+      "job": "Split the accounts so every rep has a fair shot at the same number.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "forecasting-model": {
+      "section": "plan",
+      "seats": [
+        "cro",
+        "revops",
+        "ceo"
+      ],
+      "job": "Build a forecast on your own win rates and history that you can defend line by line.",
+      "format": "guide",
+      "tested": "Tested Nov 30 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "quota-to-action": {
+      "section": "plan",
+      "seats": [
+        "cro",
+        "manager",
+        "ae"
+      ],
+      "job": "Turn a quota into what to do every week and every day, using the rep's own numbers.",
+      "format": "guide"
+    },
+    "define-your-icp": {
+      "section": "aim",
+      "seats": [
+        "ceo",
+        "cro",
+        "marketing",
+        "revops"
+      ],
+      "job": "Define your ICP the way a context repo needs it, so every downstream skill runs on real fit instead of a vague category."
+    },
+    "icp-cortex-builder": {
+      "section": "aim",
+      "seats": [
+        "cro",
+        "revops",
+        "marketing"
+      ],
+      "job": "Build the ICP Cortex, the four foundational blocks everything else in your GTM is based on, from the decks, docs and tables that describe your..."
+    },
+    "icp-cortex-deep-dive": {
+      "section": "aim",
+      "seats": [
+        "cro",
+        "revops"
+      ],
+      "job": "Find the gaps, weak points and guesses in an ICP Cortex after it is built, then prove whether it works on real deals."
+    },
+    "icp-analyst": {
+      "section": "aim",
+      "seats": [
+        "revops",
+        "ae"
+      ],
+      "job": "Turn \"is this account a real fit?\" into a stacked verdict."
+    },
+    "icp-scoring": {
+      "section": "aim",
+      "seats": [
+        "revops",
+        "marketing"
+      ],
+      "job": "Turn a pile of accounts into a stack-ranked priority list with a reason on every row."
+    },
+    "account-scoring-model-builder": {
+      "section": "aim",
+      "seats": [
+        "revops"
+      ],
+      "job": "Design the composite account score your team ranks on."
+    },
+    "icp-interview-finder": {
+      "section": "aim",
+      "seats": [
+        "marketing",
+        "cs"
+      ],
+      "job": "Your customer-interview target finder. Connect a CRM with your customer book and an ICP definition, and turn \"who should I interview to validate..."
+    },
+    "customer-research": {
+      "section": "aim",
+      "seats": [
+        "marketing",
+        "ceo"
+      ],
+      "job": "Turn \"we should talk to customers\" into research you can actually use."
+    },
+    "positioning-brief": {
+      "section": "aim",
+      "seats": [
+        "ceo",
+        "marketing"
+      ],
+      "job": "Turn what you do, who it is for, and why you win into a crisp positioning statement and a full message house."
+    },
+    "competitive-battlecard": {
+      "section": "aim",
+      "seats": [
+        "ae",
+        "marketing"
+      ],
+      "job": "Turn \"we're also looking at a competitor\" into a plan to win, without trashing anyone."
+    },
+    "win-loss-program": {
+      "section": "aim",
+      "seats": [
+        "cro",
+        "marketing"
+      ],
+      "job": "Turn scattered closed deals into a win/loss program that changes what you ship and what you say."
+    },
+    "closed-won-analysis": {
+      "section": "aim",
+      "seats": [
+        "cro",
+        "revops"
+      ],
+      "job": "Turn a pile of won deals into the repeatable reason you win."
+    },
+    "closed-lost-analysis": {
+      "section": "aim",
+      "seats": [
+        "cro",
+        "manager"
+      ],
+      "job": "Turn a graveyard of lost deals into a fix list."
+    },
+    "pattern-analyst": {
+      "section": "aim",
+      "seats": [
+        "revops",
+        "cro"
+      ],
+      "job": "Your won/lost/churn pattern analyst. Connect a CRM plus a product-analytics tool, then turn retrospective data into forward-looking action."
+    },
+    "strike-zone-analyst": {
+      "section": "aim",
+      "seats": [
+        "revops",
+        "cro"
+      ],
+      "job": "A funnel and account-scoring diagnostic engine for any sales org."
+    },
+    "outbound-list-builder": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "marketing"
+      ],
+      "job": "Turn an ICP into a scored, prioritized target list."
+    },
+    "demand-gen-plan": {
+      "section": "engine",
+      "seats": [
+        "marketing",
+        "cro"
+      ],
+      "job": "Turn a pipeline target into a demand-generation plan that actually maps to the number."
+    },
+    "cadence-builder": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "marketing"
+      ],
+      "job": "Turn a segment into a multi-touch, multi-channel cadence that holds together."
+    },
+    "cold-email-writer": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a prospect plus one real signal into a cold email that earns a reply."
+    },
+    "cold-call-opener": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a cold dial into a conversation. A permission-based opener plus ready objection turns for \"not interested,\" \"no time,\" \"just send me info,\"..."
+    },
+    "linkedin-outreach": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a LinkedIn prospect into a warm thread. A connection note plus value-first follow-ups, matched to where they are, cold, engaged, or gone quiet."
+    },
+    "trigger-outreach": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a buying signal into a timely, relevant touch."
+    },
+    "job-change-watchlist": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "revops"
+      ],
+      "job": "The standing system that watches every contact who matters for a job change."
+    },
+    "champion-move-detection": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "cs"
+      ],
+      "job": "Turn \"my champion changed jobs\" into two motions run the same day."
+    },
+    "warm-path-finder": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Before any cold touch on a target account, find and rank every warm way in."
+    },
+    "closed-won-replication": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "marketing"
+      ],
+      "job": "Turn your last N wins into a scored lookalike target list with a first-touch angle per account."
+    },
+    "prospecting-analyst": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn \"which leads should I work?\" into a lead-by-lead work plan."
+    },
+    "enrichment-analyst": {
+      "section": "engine",
+      "seats": [
+        "revops"
+      ],
+      "job": "Your data-fill agent. Connect a contact-enrichment tool (contact-level) or a company-enrichment tool (company-level), or both for the full..."
+    },
+    "sequence-performance-analyst": {
+      "section": "engine",
+      "seats": [
+        "manager",
+        "marketing"
+      ],
+      "job": "Analyze email sequence and cadence performance with stage-level insights and actionable optimization recommendations."
+    },
+    "pipeline-creation-analyst": {
+      "section": "engine",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Your top-of-funnel coverage analyst. Connect a CRM and a product-analytics tool, then turn any \"do I have enough at-bats?\" question into a..."
+    },
+    "seo-aeo-audit": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Audit a page or a site for both classic search and answer-engine visibility, then return prioritized fixes so an AI answer engine will actually..."
+    },
+    "content-brief": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Turn a keyword or topic plus an audience into a writer-ready brief a writer can act on without a meeting."
+    },
+    "landing-page-cro": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Audit a landing page and return prioritized conversion fixes across the hero, the proof, the friction, and the CTA, each with the reason and the..."
+    },
+    "launch-plan": {
+      "section": "engine",
+      "seats": [
+        "marketing",
+        "ceo"
+      ],
+      "job": "Build a tiered go-to-market launch plan for a product or feature: the audiences, the channels, the assets, the timeline, the owners, and the..."
+    },
+    "paid-ads-plan": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Turn \"we should run some ads\" into a paid-ads plan you can hand to a buyer."
+    },
+    "pr-outreach": {
+      "section": "engine",
+      "seats": [
+        "marketing",
+        "ceo"
+      ],
+      "job": "Turn \"we should get press\" into an earned-media plan a journalist might actually answer."
+    },
+    "webinar-plan": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Turn \"let's do a webinar\" into a plan that fills seats and converts them."
+    },
+    "field-event-plan": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Plan a field event, dinner, or conference presence that actually produces pipeline, not just badges scanned."
+    },
+    "newsletter-growth": {
+      "section": "engine",
+      "seats": [
+        "marketing"
+      ],
+      "job": "Turn \"we want more subscribers\" into a growth system that builds an audience worth having."
+    },
+    "abm-play": {
+      "section": "engine",
+      "seats": [
+        "marketing",
+        "ae"
+      ],
+      "job": "Turn a target account list into a real account-based play, not a spray."
+    },
+    "partner-recruit": {
+      "section": "engine",
+      "seats": [
+        "ceo",
+        "cro"
+      ],
+      "job": "Recruit a channel or tech partner and actually activate them, not just sign them."
+    },
+    "co-sell-play": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Run a co-sell with a partner on a named account and actually close together, not just trade a lead."
+    },
+    "lead-routing": {
+      "section": "engine",
+      "seats": [
+        "revops"
+      ],
+      "job": "Design a lead routing and SLA model someone can actually implement."
+    },
+    "winback-play": {
+      "section": "engine",
+      "seats": [
+        "cs",
+        "ae"
+      ],
+      "job": "Re-onboard a churned customer with the same care they got the first time."
+    },
+    "build-signal-library": {
+      "section": "engine",
+      "seats": [
+        "revops",
+        "marketing"
+      ],
+      "job": "Build the signal library your AI-native GTM repo runs on, the file that turns your context brain from a reference doc into a system that acts."
+    },
+    "relevance": {
+      "section": "engine",
+      "seats": [
+        "ae"
+      ],
+      "job": "Run the four-part relevance check on a cold message before it sends, or on a draft that already exists."
+    },
+    "campaign-coach": {
+      "section": "engine",
+      "seats": [
+        "marketing",
+        "manager"
+      ],
+      "job": "Turn a finished outbound campaign into a readout your sending agent can actually read."
+    },
+    "account-video-script": {
+      "section": "engine",
+      "seats": [
+        "ae",
+        "marketing"
+      ],
+      "job": "Write one four beat video script for one account, grounded only in that account's own pages, with the source URL on every factual line, so an..."
+    },
+    "brand-voice-guide": {
+      "section": "aim",
+      "seats": [
+        "marketing",
+        "ceo"
+      ],
+      "job": "Set your brand voice and tone so every AI output sounds like you, not like generic AI."
+    },
+    "roleplay-scenario-generator": {
+      "section": "team",
+      "seats": [
+        "manager",
+        "ae"
+      ],
+      "job": "Turn any deal, framework, or objection into a live AI roleplay partner a rep can practice against before the real call."
+    },
+    "account-brief-prompt": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Build a reusable prompt that turns any account's raw notes, CRM export, or research into a one-page account brief."
+    },
+    "discovery-framework": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "manager"
+      ],
+      "job": "Turn a discovery call into a qualification scorecard instead of a pile of notes."
+    },
+    "discovery-question-builder": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a persona and a problem into a discovery plan that actually qualifies."
+    },
+    "demo-script": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a generic product tour into a buyer-specific demo that only shows what they told you hurts."
+    },
+    "mutual-action-plan": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn \"let's stay in touch\" into a dated plan to signature that you and the champion own together."
+    },
+    "business-case": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn a champion's enthusiasm into a one-page business case the buying committee can approve."
+    },
+    "negotiation-prep": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "cro"
+      ],
+      "job": "Walk into the negotiation with a plan, not a hope."
+    },
+    "proposal-builder": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Build a proposal that closes, not a brochure."
+    },
+    "champion-plan": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Build a champion, do not just hope you have one."
+    },
+    "multi-thread-coverage": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "manager"
+      ],
+      "job": "Turn \"who do we actually know in this deal?\" into a buying-committee coverage map, a coverage score per deal by stage, and a concrete widening..."
+    },
+    "stage-aware-follow-up": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Write the buyer-facing follow-up a live deal actually owes, keyed to its stage and exit criteria instead of a generic cadence."
+    },
+    "deal-debrief": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "manager"
+      ],
+      "job": "Run a real win/loss debrief on a single deal, not a shrug."
+    },
+    "deal-health-analyst": {
+      "section": "win",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Turn \"is this deal real?\" into a deal-by-deal risk verdict."
+    },
+    "deal-intelligence": {
+      "section": "win",
+      "seats": [
+        "manager",
+        "ae"
+      ],
+      "job": "Walk into any deal review knowing what is actually known about the deal."
+    },
+    "daily-sales-assistant": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Compose deal risk, pipeline, coaching, and conversation reads into one morning brief that names today's priorities."
+    },
+    "meeting-recap": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "cs"
+      ],
+      "job": "Turn a call or meeting into a clean recap and a ready-to-send follow-up."
+    },
+    "pipeline-hiring-radar": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Read job postings at accounts already in your pipeline as deal signals, not prospecting fodder."
+    },
+    "crm-analyst": {
+      "section": "win",
+      "seats": [
+        "ae"
+      ],
+      "job": "Turn \"what's happening with this account?\" into a structured read straight from your CRM."
+    },
+    "pricing-packaging": {
+      "section": "win",
+      "seats": [
+        "ceo",
+        "cro",
+        "marketing"
+      ],
+      "job": "Reprice and repackage to de-risk revenue and capture the value you create."
+    },
+    "buyer-hub": {
+      "section": "win",
+      "seats": [
+        "ae",
+        "manager"
+      ],
+      "job": "Build one page your champion can forward: why they're buying in their words, who's involved, the plan, the proof, the price.",
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "qbr-builder": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn account data into a QBR that earns the renewal."
+    },
+    "success-plan": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn a customer's stated goals into a success plan that predicts the renewal."
+    },
+    "health-score-model": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "revops"
+      ],
+      "job": "Build a health-score model for a book of business you can actually defend."
+    },
+    "expansion-playbook": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "ae"
+      ],
+      "job": "Find the next expansion inside an account and build the pitch that lands it."
+    },
+    "save-play": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn an at-risk account into a churn-save play."
+    },
+    "adoption-plan": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn \"they bought it but nobody uses it\" into a plan to fix it."
+    },
+    "escalation-runbook": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn a customer on fire into a runbook, not a scramble."
+    },
+    "exec-business-review": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "cro"
+      ],
+      "job": "Prep an executive business review that earns the C-level room, not another QBR nobody remembers."
+    },
+    "advocacy-program": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "marketing"
+      ],
+      "job": "Turn happy customers into references, case studies, and referrals, on purpose instead of by accident."
+    },
+    "renewal-negotiation": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Walk into the renewal with a plan instead of a flinch."
+    },
+    "renewal-health-analyst": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Your per-renewal analyst. Connect a CRM plus a product-analytics tool (and optionally a meeting tool) and turn any \"will this renewal happen?\"..."
+    },
+    "book-of-business-analyst": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Your portfolio analyst. Connect a CRM and a product-analytics tool, then turn any \"what's the state of my book?\" question into a portfolio rollup:..."
+    },
+    "onboarding-analyst": {
+      "section": "keep",
+      "seats": [
+        "cs"
+      ],
+      "job": "Turn \"is this new customer going to stick?\" into a first-90-day diagnostic."
+    },
+    "product-usage-analyst": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "revops"
+      ],
+      "job": "Turn \"how are they using us?\" into a product-engagement read."
+    },
+    "churn-analysis": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "cro"
+      ],
+      "job": "Turn churned and downgraded accounts into an early-warning system."
+    },
+    "onboarding-audit": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "ceo"
+      ],
+      "job": "Score the experience a new customer actually has, not just whether they activated."
+    },
+    "offboarding-audit": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "ceo"
+      ],
+      "job": "Score the experience a customer has when they leave, the moment most companies treat as a cancel button."
+    },
+    "cs-health-report": {
+      "section": "keep",
+      "seats": [
+        "cs",
+        "cro"
+      ],
+      "job": "Roll up the health of a customer book or segment into moves, not colors."
+    },
+    "hiring-scorecard": {
+      "section": "team",
+      "seats": [
+        "cro",
+        "manager"
+      ],
+      "job": "Turn a GTM opening into a scorecard and an interview kit before you post it."
+    },
+    "enablement-plan": {
+      "section": "team",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Turn a new rep's start date into a ramp that ends in quota, not confusion."
+    },
+    "coaching-analyst": {
+      "section": "team",
+      "seats": [
+        "manager"
+      ],
+      "job": "Your rep gap analyst. Connect a CRM and a meeting/activity tool, then turn any \"who needs help and on what?\" question into per-rep coaching..."
+    },
+    "conversation-analyst": {
+      "section": "team",
+      "seats": [
+        "manager"
+      ],
+      "job": "Your conversation analyst. Connect a meeting/conversation tool and a CRM, then turn any \"what's been said / what's happening with this..."
+    },
+    "runbook-builder": {
+      "section": "team",
+      "seats": [
+        "manager",
+        "revops"
+      ],
+      "job": "Turn a workflow that lives in your head into a runbook anyone can execute."
+    },
+    "run-the-one-on-one": {
+      "section": "team",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Run a 1:1 that covers the same ground every week: the number, the lever, three deals, one commitment.",
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "forecast-call-prep": {
+      "section": "run",
+      "seats": [
+        "cro",
+        "manager"
+      ],
+      "job": "Walk into the forecast call with a number you can defend."
+    },
+    "pipeline-review-runbook": {
+      "section": "run",
+      "seats": [
+        "manager",
+        "cro"
+      ],
+      "job": "Run a pipeline review that finds problems instead of reciting the pipeline."
+    },
+    "pipeline-intelligence": {
+      "section": "run",
+      "seats": [
+        "cro",
+        "manager"
+      ],
+      "job": "Answer the three questions every pipeline review asks: do I have enough, who do I work next, and is this month's pipeline any good."
+    },
+    "pipeline-report": {
+      "section": "run",
+      "seats": [
+        "revops",
+        "cro"
+      ],
+      "job": "Build the pipeline report a review actually needs: coverage vs target, creation vs goal, movement since last time, aging, and the deals that need..."
+    },
+    "revenue-report": {
+      "section": "run",
+      "seats": [
+        "revops",
+        "cro",
+        "ceo"
+      ],
+      "job": "Turn raw revenue data into a weekly or monthly wrap-up that drives action, not another dashboard screenshot."
+    },
+    "revenue-reporting": {
+      "section": "run",
+      "seats": [
+        "revops",
+        "cro"
+      ],
+      "job": "Turn revenue reporting from a rear-view mirror into an operating rhythm."
+    },
+    "gtm-weekly-digest": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "cro"
+      ],
+      "job": "One screen, whole funnel. A weekly GTM digest across marketing, pipeline, deals, and retention: the three numbers that matter, what changed since..."
+    },
+    "board-update": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "investor",
+        "cro"
+      ],
+      "job": "Turn a messy quarter into a GTM board update a director reads in two minutes."
+    },
+    "funnel-metrics": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "Build the funnel metrics that actually get trusted."
+    },
+    "data-hygiene-audit": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "Turn a messy CRM export into a prioritized cleanup list."
+    },
+    "tech-stack-audit": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "Audit your GTM tech stack for overlap, gaps, and wasted spend."
+    },
+    "attribution-model": {
+      "section": "run",
+      "seats": [
+        "marketing",
+        "revops"
+      ],
+      "job": "Pick the attribution model that fits the question, then build it."
+    },
+    "crm-field-library-builder": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "Build the canonical field library for your CRM."
+    },
+    "event-taxonomy-builder": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "Build the canonical event taxonomy your product analyst runs on."
+    },
+    "qa-agent": {
+      "section": "run",
+      "seats": [
+        "revops"
+      ],
+      "job": "The analyst that watches your other analysts."
+    },
+    "solve-the-problem": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "cro",
+        "revops"
+      ],
+      "job": "Move 1 of the GTM Loop, Solve. Pick the GTM workflow that costs you the most and frame the problem as a workflow, not a role."
+    },
+    "stack-the-tech": {
+      "section": "run",
+      "seats": [
+        "revops",
+        "cro"
+      ],
+      "job": "Move 2 of the GTM Loop, Stack. Stack the right tech and signals to give one workflow the context it needs to run."
+    },
+    "cut-the-drag": {
+      "section": "run",
+      "seats": [
+        "cro",
+        "manager",
+        "revops"
+      ],
+      "job": "Move 3 of the GTM Loop, the Cut half of Split."
+    },
+    "keep-the-judgment": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "cro",
+        "revops"
+      ],
+      "job": "Hand a redesigned GTM workflow to a named owner with the four threads that keep it running: context, tooling, ownership, and rhythm."
+    },
+    "test-the-decision": {
+      "section": "run",
+      "seats": [
+        "ceo",
+        "cro",
+        "investor"
+      ],
+      "job": "Test a big go-to-market call before it's announced: the numbers it rests on, how it fails, and the tripwire.",
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "portfolio-gtm-review": {
+      "section": "run",
+      "seats": [
+        "investor"
+      ],
+      "job": "Read every portfolio company's go-to-market against your own bar, and know which CEO to call first and what to ask.",
+      "format": "guide",
+      "tested": "Tested Dec 1 2026: 2 multi-turn conversations, math correct, no invented numbers"
+    },
+    "prompt-architect": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a rough task into a precise, ready-to-paste prompt for any AI platform (Claude, GPT, Gemini, and others) using SCRIPT, the six-line structure..."
+    },
+    "vibecode-prompt": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn an app idea into a precise build prompt for an AI app builder (Lovable, v0, Bolt, Replit, and others)."
+    },
+    "automation-prompt": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a \"when X happens, do Y\" idea into a precise build prompt for an automation platform (n8n, Make, Zapier, and others)."
+    },
+    "system-prompt-builder": {
+      "section": "bench",
+      "seats": [],
+      "job": "Build a durable system prompt or project instruction set for an AI assistant (a Claude Project, a GPT, a custom agent) using SCRIPT with the agent..."
+    },
+    "agent-judge": {
+      "section": "bench",
+      "seats": [],
+      "job": "Build Claude judges that grade what your prompt, skill, or agent produces against its own rules, then test the judges before you trust them."
+    },
+    "prompt-judge": {
+      "section": "bench",
+      "seats": [],
+      "job": "Compare an old prompt and a new prompt on the same inputs, side by side, and find out whether the change helped and whether it broke anything."
+    },
+    "rag-explained": {
+      "section": "bench",
+      "seats": [],
+      "job": "Learn what RAG (retrieval-augmented generation) is by building a small one over your own documents, so an AI answers from your pricing, playbooks,..."
+    },
+    "rag-judge": {
+      "section": "bench",
+      "seats": [],
+      "job": "Grade a RAG system (an AI that answers from your documents) on the two ways it fails."
+    },
+    "feedback-to-evals": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn real feedback on your agent, prompt, or skill into test cases, so your eval set grows from the misses users actually hit instead of the ones..."
+    },
+    "cut-the-fluff": {
+      "section": "bench",
+      "seats": [],
+      "job": "Cut any document to its essential core, humanize the numbers, restructure verdict-first as a 5-minute read, and rewrite it in your own voice."
+    },
+    "humanize-draft": {
+      "section": "bench",
+      "seats": [],
+      "job": "Strip AI-generated tells from a draft and rewrite it in your own voice."
+    },
+    "strategic-doc-structure": {
+      "section": "bench",
+      "seats": [],
+      "job": "A forcing function for any leadership-facing strategic document."
+    },
+    "context-pack": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a cold start into a warm one. Build a single orientation document for a project, account, or workspace, what it is, where things live, the..."
+    },
+    "session-handoff": {
+      "section": "bench",
+      "seats": [],
+      "job": "Close a work session without losing what just happened."
+    },
+    "closed-loop": {
+      "section": "bench",
+      "seats": [],
+      "job": "Close the gap between \"you corrected me\" and \"it never happens again.\""
+    },
+    "decision-log": {
+      "section": "bench",
+      "seats": [],
+      "job": "Stop re-litigating decisions you already made."
+    },
+    "knowledge-base": {
+      "section": "bench",
+      "seats": [],
+      "job": "Build the operator knowledge base future-you and any AI can actually search."
+    },
+    "workspace-organizer": {
+      "section": "bench",
+      "seats": [],
+      "job": "Make a messy repo, folder, or workspace navigable, without moving a thing until you approve."
+    },
+    "session-closeout": {
+      "section": "bench",
+      "seats": [],
+      "job": "Close out a work session safely. Verifies every change is committed, pushed, and green, confirms the work is live and verified, updates the notes..."
+    },
+    "bring-your-data": {
+      "section": "bench",
+      "seats": [],
+      "job": "The on-ramp for any The Sales Operator analyst skill when your tools are not connected yet."
+    },
+    "refresh-orchestrator": {
+      "section": "bench",
+      "seats": [],
+      "job": "Decide, before an expensive workflow runs, whether an artifact needs a full rebuild, a partial refresh, a skip, or a recycle."
+    },
+    "evolution-agent": {
+      "section": "bench",
+      "seats": [],
+      "job": "Close the loop on your own skills. Reads what your quality checks flagged plus the feedback signals coming back (thumbs up and down,..."
+    },
+    "comms-agent": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a piece of analysis into the thing that ships it."
+    },
+    "brief-prompt-skill": {
+      "section": "bench",
+      "seats": [],
+      "job": "Heath's BRIEF orchestration framework plus its eval harness."
+    },
+    "agent-contract": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a named agent job into the contract that decides whether it can be evaluated at all: the input line, the output schema, the must-always..."
+    },
+    "agent-seam": {
+      "section": "bench",
+      "seats": [],
+      "job": "Define the handoff between two agents so a chain holds up in production: the payload schema both sides agree on, who validates it, how a refusal..."
+    },
+    "agent-surface": {
+      "section": "bench",
+      "seats": [],
+      "job": "Put a gated agent in front of real people without losing it: pick the surface where the work already happens, set the trigger, place the..."
+    },
+    "agent-red-team": {
+      "section": "bench",
+      "seats": [],
+      "job": "Find the defects in an agent you just built, before the eval gate does, by handing the artifact to a reader with zero context and watching what it..."
+    },
+    "name-the-job": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a rough idea for an AI agent into a one-sentence job, a fence of everything it must not do, and the map of sibling agents that fence implies."
+    },
+    "github-for-gtm": {
+      "section": "bench",
+      "seats": [],
+      "job": "Understand GitHub well enough to run a GTM context repo, no CS degree required."
+    },
+    "customer-doc-generator": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn account context into a tailored, shareable customer document in Superhuman Docs (Coda), a deal room, an account plan, or a mutual action plan a r"
+    },
+    "docs-ship-check": {
+      "section": "bench",
+      "seats": [],
+      "job": "The pre-share gate for a Superhuman Docs (Coda) document."
+    },
+    "eigenquestion-planner": {
+      "section": "bench",
+      "seats": [],
+      "job": "Plan any build, decision, or strategy doc by aiming at the real problem instead of polishing the surface."
+    },
+    "launch-orchestrator": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a roadmap item into a full GTM launch orchestrator in Superhuman Docs (Coda), one governed doc that both holds the launch plan and activates ever"
+    },
+    "meeting-to-doc": {
+      "section": "bench",
+      "seats": [],
+      "job": "Turn a meeting transcript or notes into a structured Superhuman Docs (Coda) document with decisions captured and action items routed to owners."
+    },
+    "superhuman-docs-builder": {
+      "section": "bench",
+      "seats": [],
+      "job": "The engineering companion to superhuman-docs-design: how to actually build a document in Superhuman Docs (Coda) through the Docs MCP."
+    },
+    "superhuman-docs-design": {
+      "section": "bench",
+      "seats": [],
+      "job": "Build beautiful, senior-level documents and pages in Superhuman Docs (Coda)."
+    }
+  },
   "plugins": [
+    {
+      "slug": "plan-the-number",
+      "name": "Plan the Number",
+      "tagline": "The number, built from the ground up.",
+      "problem": "The board gives you a number and the spreadsheet gives you a hope. Seven guides walk you through the plan the way a good CRO would, one question at a time, on your own numbers: how big the market really is, what next year adds up to, whether the team can carry it, what each rep is paid and carries, who owns which accounts, what the forecast says, and what each rep does every day to land it.",
+      "audience": "CEOs, CROs and VPs of Sales, RevOps leaders, and the investors who ask them for the plan",
+      "connectors": [],
+      "skills": [
+        "size-the-market",
+        "gtm-planning",
+        "capacity-model",
+        "comp-quota-plan",
+        "territory-design",
+        "forecasting-model",
+        "quota-to-action"
+      ],
+      "visibility": "public",
+      "status": "draft",
+      "access": "members",
+      "department": "Leadership",
+      "section": "plan",
+      "seats": [
+        "cro",
+        "revops",
+        "ceo",
+        "investor"
+      ]
+    },
+    {
+      "slug": "run-the-business",
+      "name": "Run the Business",
+      "tagline": "The weekly rhythm that keeps the number honest.",
+      "problem": "Pipeline reviews that recite the pipeline, forecast calls that defend a guess, and a board deck rebuilt from scratch every quarter. These run the operating rhythm: inspect the pipeline, call the forecast, report the week, update the board, and keep the data and the stack clean enough to trust.",
+      "audience": "CROs, VPs of Sales, RevOps and the CEOs they report to",
+      "connectors": [
+        "A CRM, optional"
+      ],
+      "skills": [
+        "pipeline-review-runbook",
+        "forecast-call-prep",
+        "pipeline-report",
+        "revenue-report",
+        "gtm-weekly-digest",
+        "board-update",
+        "funnel-metrics",
+        "data-hygiene-audit",
+        "tech-stack-audit",
+        "test-the-decision",
+        "portfolio-gtm-review"
+      ],
+      "visibility": "public",
+      "status": "draft",
+      "access": "members",
+      "department": "Leadership",
+      "section": "run",
+      "seats": [
+        "cro",
+        "revops",
+        "ceo",
+        "manager"
+      ]
+    },
     {
       "slug": "icp-cortex",
       "name": "ICP Cortex",
@@ -16,7 +1309,13 @@
         "icp-cortex-deep-dive"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "aim",
+      "seats": [
+        "cro",
+        "revops",
+        "marketing"
+      ]
     },
     {
       "slug": "prompt-lab",
@@ -33,7 +1332,11 @@
         "account-brief-prompt"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "win",
+      "seats": [
+        "ae"
+      ]
     },
     {
       "slug": "writing-desk",
@@ -48,7 +1351,9 @@
         "strategic-doc-structure"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "bench",
+      "seats": []
     },
     {
       "slug": "deal-pipeline-command",
@@ -68,7 +1373,13 @@
         "strike-zone-analyst"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "aim",
+      "seats": [
+        "cro",
+        "manager",
+        "revops"
+      ]
     },
     {
       "slug": "retention-expansion",
@@ -87,7 +1398,12 @@
         "conversation-analyst"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "keep",
+      "seats": [
+        "cs",
+        "manager"
+      ]
     },
     {
       "slug": "prospecting-engine",
@@ -106,7 +1422,14 @@
         "strike-zone-analyst"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "engine",
+      "seats": [
+        "revops",
+        "manager",
+        "marketing",
+        "cro"
+      ]
     },
     {
       "slug": "icp-qualification",
@@ -122,7 +1445,14 @@
         "pattern-analyst"
       ],
       "visibility": "public",
-      "status": "draft"
+      "status": "draft",
+      "section": "aim",
+      "seats": [
+        "marketing",
+        "cs",
+        "revops",
+        "cro"
+      ]
     },
     {
       "slug": "content-engine",
@@ -162,7 +1492,9 @@
         "launch-orchestrator"
       ],
       "visibility": "public",
-      "status": "published"
+      "status": "published",
+      "section": "bench",
+      "seats": []
     }
   ]
 }
